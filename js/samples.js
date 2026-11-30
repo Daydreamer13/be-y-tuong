@@ -1,0 +1,63 @@
+// samples.js — đàn cá mẫu để xem thử bể trông ra sao khi đã có ý tưởng ở đủ các giai đoạn.
+// Cá mẫu được đánh dấu riêng (sample: true): không gửi cho Claude, không vào file sao lưu, và dọn đi bằng một nút.
+
+const DAY = 86_400_000;
+
+export function sampleIdeas(now = Date.now()) {
+  const step = (id, text, done) => ({ id, text, done, doneAt: done ? now - 3 * DAY : 0 });
+  const base = { ai: "done", aiErr: "", status: "active", notes: [], sample: true, dragonAt: 0 };
+  return [
+    { ...base, id: "smp-video", seed: 11, cat: "sangtao", created: now - 20 * DAY, touched: now - 1 * DAY,
+      raw: "Làm kênh video ngắn dạy nấu một món trong 60 giây, quay từ trên xuống, không cần lộ mặt",
+      title: "Kênh video nấu ăn 60 giây", summary: "Chuỗi video dọc dạy nấu một món trong đúng một phút, quay từ trên xuống, không lộ mặt.",
+      tags: ["video ngắn", "nấu ăn"], question: "Điều gì khiến người xem nhớ kênh này giữa hàng trăm kênh nấu ăn khác?",
+      steps: [step("s1", "Viết danh sách 10 món làm được dưới 15 phút", true), step("s2", "Quay thử một món bằng điện thoại và giá đỡ", true), step("s3", "Dựng bản 60 giây, cho ba người bạn xem", false), step("s4", "Chốt khung hình, nhạc và kiểu chữ dùng lâu dài", false), step("s5", "Đăng 5 video đầu trong một tuần", false)],
+      links: [{ to: "smp-giavi", why: "video là kênh giới thiệu tự nhiên cho combo gia vị" }] },
+    { ...base, id: "smp-giavi", seed: 23, cat: "kinhdoanh", created: now - 34 * DAY, touched: now - 2 * DAY,
+      raw: "Bán combo gia vị đã cân sẵn kèm thẻ công thức cho từng món",
+      title: "Combo gia vị kèm thẻ công thức", summary: "Gói gia vị cân sẵn cho một món cụ thể, kèm thẻ công thức; người mua chỉ cần thêm nguyên liệu tươi.",
+      tags: ["nấu ăn", "bán hàng online"], question: "Khách có chịu trả thêm cho sự tiện lợi này so với tự mua lẻ gia vị không?",
+      steps: [step("s1", "Chọn 3 món bán thử: phở bò, bún chả, cà ri gà", true), step("s2", "Tính giá vốn từng gói và đặt giá bán", true), step("s3", "Làm 20 gói mẫu, tặng người quen lấy nhận xét", true), step("s4", "Mở trang đặt hàng đơn giản", false), step("s5", "Bán 30 gói đầu tiên cho người lạ", false)],
+      links: [] },
+    { ...base, id: "smp-nuoc", seed: 37, cat: "congnghe", created: now - 6 * DAY, touched: now - 6 * DAY,
+      raw: "App nhắc uống nước tính theo cân nặng và thời tiết hôm đó",
+      title: "App nhắc uống nước theo cân nặng", summary: "Ứng dụng tính lượng nước cần uống mỗi ngày theo cân nặng và thời tiết, nhắc vào những lúc hợp lý.",
+      tags: ["app", "thói quen"], question: "Vì sao người dùng không tắt thông báo sau ba ngày?",
+      steps: [step("s1", "Viết công thức tính lượng nước ra giấy", false), step("s2", "Vẽ ba màn hình chính bằng bút chì", false), step("s3", "Dựng bản chạy được trên điện thoại của mình", false), step("s4", "Tự dùng hai tuần và ghi lại lúc nào thấy phiền", false)],
+      links: [{ to: "smp-chay", why: "cùng nhằm xây thói quen sức khoẻ hằng ngày" }] },
+    { ...base, id: "smp-chay", seed: 41, cat: "suckhoe", created: now - 50 * DAY, touched: now - 19 * DAY,
+      raw: "Chạy bộ 5 km trước 6 giờ sáng, ba buổi một tuần",
+      title: "Chạy 5 km trước 6 giờ sáng", summary: "Tập thói quen chạy 5 km vào sáng sớm, ba buổi mỗi tuần.",
+      tags: ["thói quen", "chạy bộ"], question: "Buổi tối cần thay đổi gì để dậy được lúc 5 giờ?",
+      steps: [step("s1", "Chọn ba buổi cố định trong tuần", true), step("s2", "Chạy thử 2 km để biết sức hiện tại", false), step("s3", "Tăng dần lên 5 km trong bốn tuần", false), step("s4", "Giữ đủ ba buổi suốt một tháng", false)],
+      links: [] },
+    { ...base, id: "smp-nhat", seed: 53, cat: "hoctap", created: now - 120 * DAY, touched: now - 9 * DAY, dragonAt: now - 9 * DAY,
+      raw: "Học tiếng Nhật 20 phút mỗi sáng cho tới khi đọc được thực đơn",
+      title: "Tiếng Nhật 20 phút mỗi sáng", summary: "Học tiếng Nhật đều đặn 20 phút mỗi sáng, mục tiêu đầu tiên là tự đọc được thực đơn.",
+      tags: ["ngoại ngữ", "thói quen"], question: "",
+      steps: [step("s1", "Thuộc bảng hiragana", true), step("s2", "Thuộc bảng katakana", true), step("s3", "Học 100 từ về đồ ăn", true), step("s4", "Đọc hết một thực đơn thật không cần tra", true)],
+      links: [{ to: "smp-dalat", why: "học để dùng trong chuyến đi cả nhà" }] },
+    { ...base, id: "smp-quy", seed: 67, cat: "taichinh", created: now - 12 * DAY, touched: now - 4 * DAY,
+      raw: "Lập quỹ du lịch gia đình, tự động trích 5% lương mỗi tháng",
+      title: "Quỹ du lịch tự trích lương", summary: "Một tài khoản riêng tự động nhận 5% lương mỗi tháng, chỉ dùng cho các chuyến đi của cả nhà.",
+      tags: ["tiết kiệm", "gia đình"], question: "Khi có việc gấp cần tiền, điều gì giữ cho quỹ này không bị rút?",
+      steps: [step("s1", "Mở một tài khoản tiết kiệm riêng", false), step("s2", "Đặt lệnh chuyển tự động vào ngày nhận lương", false), step("s3", "Thống nhất với cả nhà quy tắc dùng quỹ", false)],
+      links: [{ to: "smp-dalat", why: "quỹ này trả tiền cho chuyến đi" }] },
+    { ...base, id: "smp-dalat", seed: 79, cat: "giadinh", created: now - 15 * DAY, touched: now - 3 * DAY,
+      raw: "Cả nhà đi Đà Lạt dịp hè, ở homestay có bếp để tự nấu",
+      title: "Cả nhà đi Đà Lạt dịp hè", summary: "Chuyến đi Đà Lạt bốn ngày cho cả gia đình vào hè, ở homestay có bếp.",
+      tags: ["du lịch", "gia đình"], question: "Mỗi người trong nhà mong điều gì nhất ở chuyến này?",
+      steps: [step("s1", "Hỏi cả nhà chọn tuần đi", true), step("s2", "Tìm ba homestay có bếp, so giá", false), step("s3", "Đặt chỗ ở và vé xe", false), step("s4", "Lên lịch trình mỗi ngày một điểm chính", false), step("s5", "Đi và chụp một tấm ảnh cả nhà", false)],
+      links: [] },
+    { ...base, id: "smp-bangiao", seed: 83, cat: "congviec", created: now - 28 * DAY, touched: now - 1 * DAY,
+      raw: "Chuẩn hoá quy trình bàn giao dự án cho khách, có danh sách kiểm tra",
+      title: "Quy trình bàn giao dự án", summary: "Một danh sách kiểm tra dùng chung để mọi dự án được bàn giao cho khách đủ file, đủ hướng dẫn, đúng hạn.",
+      tags: ["quy trình"], question: "",
+      steps: [step("s1", "Liệt kê những thứ từng bị quên khi bàn giao", true), step("s2", "Viết danh sách kiểm tra một trang", true), step("s3", "Dùng thử với một dự án đang chạy", true)],
+      links: [] },
+    { ...base, id: "smp-podcast", seed: 97, cat: "sangtao", ai: "none", created: now - 1 * DAY, touched: now - 1 * DAY,
+      raw: "Làm podcast phỏng vấn những người làm nghề ít ai biết tới",
+      title: "Podcast phỏng vấn người làm nghề lạ", summary: "", tags: [], question: "", steps: [],
+      links: [{ to: "smp-video", why: "cùng là nội dung tự sản xuất, dùng chung thiết bị" }] },
+  ];
+}

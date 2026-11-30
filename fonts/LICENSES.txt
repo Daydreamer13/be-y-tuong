@@ -1,0 +1,25 @@
+PHÔNG CHỮ DÙNG TRONG BỂ Ý TƯỞNG
+===============================
+
+Hai bộ phông dưới đây được lưu ngay trong app (thư mục này) để app không phải gọi máy chủ nào khi hiển thị chữ.
+Các file .woff2 được lấy từ Google Fonts (fonts.gstatic.com) ngày 20/11/2026 và giữ nguyên, không chỉnh sửa;
+chỉ đặt lại tên file cho dễ đọc. Mỗi bộ gồm ba file theo nhóm ký tự: tiếng Việt, Latin mở rộng, Latin cơ bản.
+
+Cả hai bộ đều phát hành theo giấy phép SIL Open Font License, bản 1.1 (OFL-1.1).
+Toàn văn giấy phép: https://openfontlicense.org/open-font-license-official-text/  (hoặc https://scripts.sil.org/OFL)
+Thông tin bản quyền bên dưới được chép từ chính siêu dữ liệu nằm trong từng file phông.
+
+The two font families below are bundled with this app, unmodified, as served by Google Fonts on 2026-11-20.
+Both are licensed under the SIL Open Font License, Version 1.1. The copyright notices are those embedded in the files.
+
+------------------------------------------------------------------------------------------------------------------
+Nunito  (Version 3.602, variable font, weight axis 200–1000)
+  Files:     nunito-vietnamese.woff2, nunito-latin-ext.woff2, nunito-latin.woff2
+  Copyright: Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+  Licence:   SIL Open Font License, Version 1.1 — https://scripts.sil.org/OFL
+
+Quicksand  (Version 3.006, variable font, weight axis 300–700)
+  Files:     quicksand-vietnamese.woff2, quicksand-latin-ext.woff2, quicksand-latin.woff2
+  Copyright: Copyright 2019 The Quicksand Project Authors (https://github.com/andrew-paglinawan/QuicksandFamily.git),
+             with Reserved Font Name "Quicksand"
+  Licence:   SIL Open Font License, Version 1.1 — https://scripts.sil.org/OFL
