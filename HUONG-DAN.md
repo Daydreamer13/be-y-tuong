@@ -4,8 +4,8 @@ Kho ý tưởng biết bơi. Nghĩ ra điều gì thì gõ hoặc nói vào ô �
 quả trứng trong bể. Claude đặt tên, tóm tắt, xếp lĩnh vực, nối nó với những ý tưởng liên quan và vạch sẵn
 một lộ trình ngắn. Làm xong bước nào đánh dấu bước đó, con cá lớn dần; xong hết thì cho nó hoá rồng.
 
-Trạng thái hiện giờ: app **chạy được trên máy tính này** (mục 2). Chưa đưa lên mạng nên **chưa cài được lên
-điện thoại** (mục 4), và phần gọi Claude **chưa được thử với khoá thật** (mục 6).
+**Địa chỉ của app: https://daydreamer13.github.io/be-y-tuong/** — mở trên điện thoại rồi cài lên màn hình chính
+(mục 4). Phần gọi Claude **chưa được thử với khoá thật**, và app **chưa được thử trên điện thoại thật** (mục 6).
 
 ---
 
@@ -80,20 +80,26 @@ từ file sao lưu thì nằm chờ, bấm **Ấp … quả trứng đang chờ*
 **Claude không đè lên phần tự sửa.** Tên, tóm tắt, lĩnh vực đã sửa tay và các bước tự viết được giữ nguyên khi
 trứng được ấp sau đó. Muốn Claude đặt tên lại thì xoá trắng ô tên rồi ấp lại.
 
-## 4. Đưa lên mạng và cài lên điện thoại — CHƯA LÀM
+## 4. Cài lên điện thoại
 
-Điện thoại cần một địa chỉ **https** mới cài được app lên màn hình chính và chạy khi mất mạng. Hai lối đã dùng
-cho các app trước, lối nào cũng hợp vì app chỉ gồm file tĩnh:
+App đã ở trên mạng (GitHub Pages, từ ngày 30/11/2026): **https://daydreamer13.github.io/be-y-tuong/**
 
-- **GitHub Pages** (như Nhật Ký Calo): tạo kho `be-y-tuong`, đẩy thư mục này lên nhánh `main`, bật Pages từ thư
-  mục gốc. Lưu ý: mọi trang GitHub Pages cùng tài khoản dùng chung địa chỉ gốc, nên về lý thuyết các app của
-  chính mình ở đó đọc được dữ liệu của nhau (kể cả khoá Claude lưu trên máy). Mã nguồn sẽ công khai; trong kho
-  không có khoá hay ý tưởng nào.
-- **Cloudflare** (như Bàn Làm Việc): địa chỉ riêng cho app nên dữ liệu tách hẳn khỏi các app khác; mã không
-  công khai. Cần thêm một file cấu hình nhỏ.
+- **Android**: mở địa chỉ trên bằng Chrome → menu ⋮ → **Thêm vào màn hình chính** (hoặc **Cài đặt ứng dụng**).
+- **iPhone**: mở bằng Safari → nút Chia sẻ → **Thêm vào MH chính**.
 
-Sau khi có địa chỉ: mở bằng Chrome (Android) → menu → **Thêm vào màn hình chính**; hoặc Safari (iPhone) →
-nút Chia sẻ → **Thêm vào MH chính**.
+Mở app một lần lúc có mạng là đủ để nó tự lưu sẵn; từ đó mất mạng vẫn mở được, vẫn thả ý tưởng và đánh dấu bước
+được (chỉ việc nhờ Claude là cần mạng). Sau đó vào **bánh răng → Nối với Claude** để dán khoá (mục 3).
+
+Cần biết về nơi đặt app:
+
+- Mã nguồn công khai ở kho `Daydreamer13/be-y-tuong`. Trong kho không có khoá hay ý tưởng nào: ý tưởng và khoá
+  chỉ nằm trên máy đang dùng.
+- Mọi trang GitHub Pages cùng tài khoản dùng chung địa chỉ gốc `daydreamer13.github.io`, nên các app của chính
+  mình ở đó (Bảng Điều Khiển, Nhật Ký Calo, app này) về lý thuyết đọc được dữ liệu của nhau, kể cả khoá Claude
+  lưu trên máy. Đừng đặt lên tài khoản này một trang không phải do mình viết.
+- Bảng Điều Khiển Cá Nhân, mỗi khi được cập nhật, xoá mọi bản lưu sẵn trên cùng địa chỉ gốc, kể cả của app này
+  (dữ liệu ý tưởng thì không mất). App tự lưu sẵn lại ở lần mở kế tiếp có mạng; nếu đúng lúc đó đang mất mạng
+  thì app chưa mở được cho tới khi có mạng.
 
 ## 5. Sao lưu
 
@@ -113,6 +119,11 @@ và hoàn tác, soi cả bể, sao lưu rồi nhập lại, ba màn hình, Cài 
 máy chủ thử kiểu GitHub Pages lẫn kiểu Cloudflare; bộ kiểm thử tự động (`npm test`, 35 bài). Mã đã qua một lượt
 rà soát độc lập, 15 lỗi tìm ra đều đã sửa.
 
+Đã kiểm trên địa chỉ thật (30/11/2026, trình duyệt Edge không giao diện, cỡ màn hình điện thoại): app mở được, lưu
+sẵn đủ 30 file, phông chữ đủ; thả một ý tưởng lúc chưa có khoá thì được lưu thành trứng; tắt mạng rồi mở lại vẫn
+vào được app và ý tưởng còn nguyên; app chỉ gọi đúng địa chỉ của chính nó, hàng rào chặn mọi tên miền khác trừ
+api.anthropic.com.
+
 **Chưa kiểm được:**
 
 - Gọi Claude thật (máy này không có khoá): chất lượng tên, liên kết và lộ trình Claude đưa ra; thời gian chờ;
@@ -124,7 +135,9 @@ rà soát độc lập, 15 lỗi tìm ra đều đã sửa.
 ## 7. Cập nhật app về sau
 
 Sửa file → tăng `VERSION` trong `sw.js` **và** `APP_VERSION` trong `js/views/settings.js` (quên tăng thì máy đã
-cài giữ file cũ) → chạy `npm test` → đưa lên mạng lại. Sửa riêng tài liệu thì không cần tăng phiên bản.
+cài giữ file cũ) → chạy `npm test` → trong thư mục app: `git add -A`, `git commit`, `git push`. Khoảng một phút
+sau GitHub Pages có bản mới; máy đã cài tự lấy về ở lần mở kế tiếp có mạng (số phiên bản hiện ở cuối trang Cài
+đặt). Sửa riêng tài liệu thì không cần tăng phiên bản.
 
 ## 8. Dành cho người sửa mã
 

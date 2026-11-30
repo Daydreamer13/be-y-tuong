@@ -1,7 +1,7 @@
 /* Service Worker — Bể Ý Tưởng
    Vỏ app được lưu sẵn để mở tức thì và chạy cả khi mất mạng.
    Mỗi lần phát hành: tăng VERSION (và APP_VERSION trong js/views/settings.js) → máy tự tải bản mới ở lần mở kế tiếp. */
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const CACHE = `byt-${VERSION}`;
 
 // Trang chính lưu dưới địa chỉ "./" (không lưu "index.html": có nơi đặt app — như Cloudflare — trả lời /index.html bằng một lệnh
