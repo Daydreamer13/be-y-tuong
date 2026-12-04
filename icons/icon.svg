@@ -1,38 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe0ee"/><stop offset=".45" stop-color="#2f9fc6"/><stop offset="1" stop-color="#0c4370"/></linearGradient>
-    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2551a"/><stop offset=".42" stop-color="#ff8a3c"/><stop offset="1" stop-color="#fff0dd"/></linearGradient>
+    <radialGradient id="w" cx="36%" cy="-6%" r="125%"><stop offset="0" stop-color="#6fd6f7"/><stop offset=".34" stop-color="#1a72c4"/><stop offset=".7" stop-color="#0c2966"/><stop offset="1" stop-color="#070a31"/></radialGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e04a12"/><stop offset=".44" stop-color="#ff7d33"/><stop offset="1" stop-color="#fff3e4"/></linearGradient>
+    <linearGradient id="f" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffb98a"/><stop offset="1" stop-color="#ffe9d6" stop-opacity=".5"/></linearGradient>
+    <linearGradient id="f2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb98a"/><stop offset="1" stop-color="#ffe9d6" stop-opacity=".55"/></linearGradient>
+    <radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".5"/><stop offset=".55" stop-color="#ffb866" stop-opacity=".14"/><stop offset="1" stop-color="#ffb866" stop-opacity="0"/></radialGradient>
+    <radialGradient id="d" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8dfff0" stop-opacity=".95"/><stop offset="1" stop-color="#5ef2d6" stop-opacity="0"/></radialGradient>
     <clipPath id="r"><rect width="512" height="512" rx="112"/></clipPath>
     <clipPath id="body"><path d="M150 262C182 198 262 174 332 188c42 9 68 42 68 74s-26 65-68 74c-70 14-150-10-182-74z"/></clipPath>
   </defs>
   <g clip-path="url(#r)">
     <rect width="512" height="512" fill="url(#w)"/>
-    <path d="M110 0h84L96 512H-10z" fill="#fff" opacity=".13"/>
-    <path d="M300 0h56L276 512h-84z" fill="#fff" opacity=".09"/>
-    <path d="M0 448c60-22 120-10 180 2s150 16 332-14v76H0z" fill="#e9cf9c" opacity=".9"/>
-    <path d="M70 470c-6-70 10-120 2-170 22 40 26 110 18 170zM430 462c8-60-6-100 6-150 14 44 16 100 8 150z" fill="#49c08a" opacity=".9"/>
+    <path d="M96 0h96L92 512H-30z" fill="#fff" opacity=".12"/>
+    <path d="M292 0h60L262 512h-92z" fill="#fff" opacity=".08"/>
+    <path d="M420 0h36L400 512h-56z" fill="#fff" opacity=".05"/>
+    <!-- núi đá mờ xa và đáy -->
+    <path d="M0 420c40-70 84-96 124-60 34-52 76-64 112-18 40-58 96-70 140-14 42-40 88-36 136 22v162H0z" fill="#0a1f55" opacity=".7"/>
+    <path d="M0 462c70-26 130-12 190 0s160 14 322-18v68H0z" fill="#081640"/>
+    <!-- rong -->
+    <path d="M60 480c-10-80 14-130 2-190 30 46 34 120 22 190zM96 484c-4-50 12-84 6-124 20 32 22 82 14 124z" fill="#2fbf96" opacity=".85"/>
+    <path d="M438 476c10-70-8-112 8-170 16 50 18 116 8 170z" fill="#2fbf96" opacity=".8"/>
+    <!-- đốm phát quang -->
+    <g fill="url(#d)"><circle cx="150" cy="428" r="13"/><circle cx="352" cy="444" r="10"/><circle cx="238" cy="408" r="8"/><circle cx="410" cy="398" r="9"/><circle cx="44" cy="150" r="9"/><circle cx="470" cy="250" r="8"/></g>
+    <!-- cá koi toả sáng -->
+    <ellipse cx="250" cy="262" rx="230" ry="170" fill="url(#g)"/>
     <g>
-      <path d="M152 262C112 218 92 200 66 190c16 44 16 100 0 144 26-10 46-28 86-72z" fill="#ffb676"/>
-      <path d="M226 196c18-44 80-52 108-6z" fill="#ffb676"/>
-      <path d="M262 334c-4 26-22 40-44 42 4-20 10-34 16-46z" fill="#ffb676"/>
+      <path d="M152 262C112 214 88 196 56 184c20 46 20 108 0 156 32-12 56-30 96-78z" fill="url(#f)"/>
+      <path d="M218 198c14-56 92-66 124-8z" fill="url(#f2)"/>
+      <path d="M262 334c-4 30-26 46-50 48 4-22 12-38 20-52z" fill="#ffb98a" opacity=".9"/>
       <path d="M150 262C182 198 262 174 332 188c42 9 68 42 68 74s-26 65-68 74c-70 14-150-10-182-74z" fill="url(#b)"/>
       <g clip-path="url(#body)">
         <ellipse cx="226" cy="222" rx="34" ry="50" transform="rotate(-18 226 222)" fill="#fffaf3"/>
         <ellipse cx="306" cy="208" rx="30" ry="40" transform="rotate(14 306 208)" fill="#fffaf3"/>
         <ellipse cx="262" cy="214" rx="12" ry="9" fill="#2a2f3f" opacity=".8"/>
-        <ellipse cx="290" cy="212" rx="110" ry="30" fill="#fff" opacity=".2"/>
+        <ellipse cx="286" cy="204" rx="116" ry="26" fill="#fff" opacity=".28"/>
+        <path d="M160 250C196 198 262 180 332 192" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="7" stroke-linecap="round"/>
       </g>
-      <path d="M150 262C182 198 262 174 332 188c42 9 68 42 68 74s-26 65-68 74c-70 14-150-10-182-74z" fill="none" stroke="#0a2a48" stroke-opacity=".28" stroke-width="5"/>
-      <path d="M300 296c-14 22-34 32-56 36 12-20 28-32 56-36z" fill="#ffc998"/>
-      <circle cx="352" cy="244" r="17" fill="#fff"/>
-      <circle cx="357" cy="245" r="10.500" fill="#14233a"/>
-      <circle cx="361" cy="240" r="4" fill="#fff"/>
+      <path d="M300 296c-14 24-36 34-60 38 12-22 30-34 60-38z" fill="#ffd0a6"/>
+      <circle cx="352" cy="244" r="18" fill="#fff"/>
+      <circle cx="356" cy="245" r="12.5" fill="#3a1c06"/>
+      <circle cx="357" cy="245" r="8" fill="#070d18"/>
+      <circle cx="362" cy="239" r="4.5" fill="#fff"/>
+      <ellipse cx="344" cy="278" rx="14" ry="8" fill="#ff7890" opacity=".35"/>
       <path d="M380 276c-6 8-14 10-22 8" fill="none" stroke="#14233a" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
     </g>
-    <g fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".7" stroke-width="4">
-      <circle cx="418" cy="168" r="15"/>
-      <circle cx="446" cy="118" r="9"/>
-      <circle cx="402" cy="96" r="6"/>
+    <!-- bong bóng và bụi vàng -->
+    <g fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".7" stroke-width="4">
+      <circle cx="424" cy="170" r="15"/><circle cx="450" cy="122" r="9"/><circle cx="408" cy="98" r="6"/>
+    </g>
+    <g fill="#ffe08a">
+      <path d="M110 150l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/>
+      <path d="M176 104l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity=".8"/>
     </g>
   </g>
 </svg>

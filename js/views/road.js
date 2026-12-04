@@ -16,7 +16,7 @@ export function createRoadView(host, app) {
   function evoStrip(s) {
     return h("div", { class: "evo", role: "img", "aria-label": M.STAGES.map((st) => `${st.name}: ${s.by[st.id]}`).join(", ") },
       ...M.STAGES.map((st) => {
-        const c = h("canvas", { width: 54, height: 40 });
+        const c = h("canvas", { width: 58, height: 43 });
         requestAnimationFrame(() => drawPortrait(c, { cat: "kinhdoanh", seed: 7, stage: st.id, sleep: 0, ready: false }));
         return h("div", { class: "evo__cell" + (s.by[st.id] ? "" : " is-zero"), title: st.desc }, c, h("div", { class: "evo__n" }, String(s.by[st.id])), h("div", { class: "evo__name" }, st.name));
       }));

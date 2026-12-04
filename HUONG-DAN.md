@@ -14,7 +14,7 @@ một lộ trình ngắn. Làm xong bước nào đánh dấu bước đó, con 
 | Nhìn thấy | Nghĩa là |
 |---|---|
 | Quả trứng nằm trên cát | Ý tưởng mới ghi, chưa có lộ trình |
-| Trứng lơ lửng, có vòng sáng quay | Claude đang "ấp": đặt tên, tìm liên kết, vạch lộ trình |
+| Trứng lơ lửng, có vệt sáng xoay quanh | Claude đang "ấp": đặt tên, tìm liên kết, vạch lộ trình |
 | Trứng có dấu chấm than | Ấp chưa được (chưa có khoá, mất mạng…): chạm vào để xem lý do |
 | Cá bột → cá con → cá lớn | Đã có lộ trình → đã làm bước đầu → đã qua nửa đường |
 | Cá toả sáng vàng | Mọi bước đã xong, sẵn sàng hoá rồng |
@@ -22,6 +22,13 @@ một lộ trình ngắn. Làm xong bước nào đánh dấu bước đó, con 
 | Cá lờ đờ, rồi nằm ngủ gần đáy | 7 ngày, rồi 14 ngày chưa đụng tới ý tưởng đó |
 | Mấy con hay bơi gần nhau | Các ý tưởng có liên quan (cùng đàn) |
 | Màu và dáng cá | Lĩnh vực: mỗi lĩnh vực một loài (xem bảng trong Cài đặt) |
+| Màu nước, tia sáng | Giờ trong ngày: sáng xanh ngọc, chiều tím cam, đêm xanh thẫm |
+| Sứa, đàn cá nhỏ xa xa, rong, san hô | Cảnh vật của bể, không phải ý tưởng (sứa chỉ hiện về đêm) |
+
+Từ bản 2.0, bể được vẽ bằng WebGL: nước có tia sáng và vệt sáng lăn tăn, sinh vật phù du phát quang, chạm vào nước
+thì gợn sóng lan ra, trứng nở và cá hoá rồng có loé sáng. Máy yếu thì app tự giảm bớt chi tiết sau vài giây và
+nhớ mức đó trong ba ngày (rồi thử lại mức cao); bật **Chuyển động nhẹ** trong Cài đặt nếu muốn bể chậm lại. Máy không vẽ được WebGL thì app tự chuyển sang kiểu vẽ đơn giản hơn (ép
+kiểu này bằng cách thêm `?nogl` vào cuối địa chỉ).
 
 - **Chạm vào một con cá** để mở trang của ý tưởng: sửa tên, tóm tắt, đánh dấu từng bước, thêm bớt bước, nối với
   ý tưởng khác, ghi thêm suy nghĩ. Con cá và cả đàn của nó bơi lên chỗ còn nhìn thấy, có dây nối giữa chúng.
@@ -124,8 +131,17 @@ sẵn đủ 30 file, phông chữ đủ; thả một ý tưởng lúc chưa có 
 vào được app và ý tưởng còn nguyên; app chỉ gọi đúng địa chỉ của chính nó, hàng rào chặn mọi tên miền khác trừ
 api.anthropic.com.
 
+Bản 2.0 (làm lại toàn bộ hình ảnh, 30/11/2026) đã kiểm trên Chrome ở cỡ điện thoại 375×812 và màn hình rộng: bể
+vẽ bằng WebGL ở ba khung giờ (ngày, hoàng hôn, đêm), kiểu vẽ dự phòng `?nogl`, trứng nở bằng Claude giả, lễ hoá
+rồng, trang ý tưởng, Kho, Lộ trình, Cài đặt; `npm test` vẫn đạt 35 bài. Bể cũng đã được chạy thử trên một bộ vẽ
+WebGL khác (bản phần mềm của Edge) và khi tắt hẳn WebGL. Mã mới đã qua một lượt rà soát độc lập; các lỗi tìm ra
+đều đã sửa, nặng nhất là một phép tính trong shader có thể làm đáy bể đen trên chip đồ hoạ điện thoại.
+
 **Chưa kiểm được:**
 
+- **Độ mượt của bể WebGL trên điện thoại thật.** Trên máy tính, mỗi khung hình tốn khoảng 4 mili-giây phần tính
+  toán, nhưng phần vẽ của chip đồ hoạ điện thoại (nhất là iPhone) thì chưa đo được. Nếu bể giật, app sẽ tự hạ chi
+  tiết sau vài giây; vẫn giật thì báo lại kèm tên máy.
 - Gọi Claude thật (máy này không có khoá): chất lượng tên, liên kết và lộ trình Claude đưa ra; thời gian chờ;
   chi phí thật.
 - Điện thoại thật (iPhone lẫn Android): cài lên màn hình chính, chạy khi mất mạng, bàn phím che ô nhập, nút
@@ -150,8 +166,10 @@ trong `vendor/`.
 | `js/store.js` | Kho dữ liệu trong localStorage (`byt:v1`), khoá ở ô riêng (`byt:key`), phát sự kiện khi đổi |
 | `js/ai.js` | Lời dặn, khuôn kết quả và cách gọi Claude (sắp xếp, vạch lại, soi cả bể) |
 | `js/hatch.js` | Hàng đợi "ấp trứng": mỗi lúc một quả, tự thử lại khi lỗi nhất thời |
-| `js/art.js` | Vẽ trứng, chín loài cá, rồng |
-| `js/tank.js` | Bể cá: cá bơi, tụ đàn, ngủ, chạm để chọn |
+| `js/art.js` | Vẽ trứng, chín loài cá, rồng, rong, san hô, sứa (canvas 2D, không dùng ảnh) |
+| `js/tank.js` | Bể cá: cá bơi, tụ đàn, ngủ, chạm để chọn; vẽ sinh vật vào một lớp trong suốt |
+| `js/water.js` | Dựng nước bằng WebGL2 (tia sáng, vệt sáng, núi đá, đáy cát, quầng sáng, gợn sóng) và ghép lớp sinh vật vào |
+| `css/app.css` | Giao diện "kính lỏng": mọi bảng điều khiển trong suốt, mờ nền phía sau |
 | `js/views/*.js` | Trang ý tưởng, Kho, Lộ trình, Cài đặt |
 | `js/app.js` | Khởi động và nối mọi thứ |
 | `sw.js` | Lưu sẵn app để chạy khi mất mạng |

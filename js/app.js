@@ -78,15 +78,30 @@ function setView(name) {
   if (name === view) return;
   view = name;
   for (const [k, el] of Object.entries(views)) el.hidden = k !== name;
+  $("tabs").dataset.view = name; document.body.dataset.view = name;
   for (const b of $("tabs").querySelectorAll(".tab")) { if (b.dataset.view === name) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }
   if (name === "list") listView.show(); else listView.hide();
   if (name === "road") roadView.show(); else roadView.hide();
   if (name !== "tank") closeIdea();
-  $("statline").hidden = name !== "tank";
+  $("statline").hidden = name !== "tank"; $("nudges").hidden = name !== "tank";
   $("btn-labels").hidden = name !== "tank";
   updateRunning();
 }
-$("tabs").addEventListener("click", (e) => { const b = e.target.closest(".tab"); if (b) setView(b.dataset.view); });
+const calmMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("tabs").dataset.view = view;
+$("tabs").addEventListener("click", (e) => {
+  const b = e.target.closest(".tab");
+  if (!b || b.dataset.view === view) return;
+  // Trình duyệt có View Transitions thì màn cũ tan dần sang màn mới; không có thì đổi ngay.
+  if (document.startViewTransition && !calmMotion) document.startViewTransition(() => setView(b.dataset.view));
+  else setView(b.dataset.view);
+});
+/** Rung rất nhẹ (máy Android): xác nhận một thao tác vừa có hiệu lực. */
+const buzz = (p) => {
+  // Trình duyệt chỉ cho rung sau khi người dùng đã chạm vào trang; chưa chạm mà gọi thì nó ghi lỗi vào nhật ký.
+  const touched = !navigator.userActivation || navigator.userActivation.hasBeenActive;
+  try { if (navigator.vibrate && !calmMotion && touched) navigator.vibrate(p); } catch (e) { /* máy không cho rung */ }
+};
 const TAB_ICONS = { tank: "fish", list: "list", road: "route" };
 for (const b of $("tabs").querySelectorAll(".tab")) b.querySelector(".tab__ico").innerHTML = icon(TAB_ICONS[b.dataset.view]);
 
@@ -108,12 +123,13 @@ const effectiveLabels = () => { const l = store.settings().labels; return l === 
 
 function renderTop() {
   const all = store.active(), s = M.stats(all);
-  const chips = [];
-  if (s.active) chips.push(h("span", { class: "stat" }, h("b", null, String(s.active)), "ý tưởng"));
+  const chips = [], items = [];
+  if (s.active) items.push(h("span", { class: "stats__item" }, h("b", null, String(s.active)), "ý tưởng"));
   const growing = s.by.fry + s.by.young + s.by.adult;
-  if (growing) chips.push(h("span", { class: "stat" }, h("b", null, String(growing)), "đang lớn"));
-  if (s.by.dragon) chips.push(h("span", { class: "stat stat--gold" }, h("b", null, String(s.by.dragon)), "rồng"));
-  if (s.sleeping) chips.push(h("span", { class: "stat" }, h("b", null, String(s.sleeping)), "đang ngủ"));
+  if (growing) items.push(h("span", { class: "stats__item" }, h("b", null, String(growing)), "đang lớn"));
+  if (s.by.dragon) items.push(h("span", { class: "stats__item stats__item--gold" }, h("b", null, String(s.by.dragon)), "rồng"));
+  if (s.sleeping) items.push(h("span", { class: "stats__item" }, h("b", null, String(s.sleeping)), "đang ngủ"));
+  if (items.length) chips.push(h("div", { class: "stats" }, ...items));
   const ready = all.filter(M.isReady);
   if (ready.length) chips.push(h("button", { class: "stat stat--act", type: "button", onclick: () => openIdea(ready[0].id) }, h("span", { html: icon("spark"), style: "display:grid" }), ready.length > 1 ? `${ready.length} sẵn sàng hoá rồng` : "1 sẵn sàng hoá rồng"));
   if (all.some((i) => i.sample)) chips.push(h("button", { class: "stat stat--btn", type: "button", onclick: () => store.removeSamples() }, "Dọn cá mẫu", h("span", { html: icon("x"), style: "display:grid" })));
@@ -187,7 +203,7 @@ if (voiceSupported) {
       text.value = [voiceBase, fin, interim].filter(Boolean).join(" ");
       fitText(); syncSend(); store.setDraft(text.value);
     },
-    onState(on) { mic.classList.toggle("is-on", on); mic.setAttribute("aria-pressed", String(on)); mic.title = on ? "Dừng nghe" : "Nói ý tưởng"; },
+    onState(on) { mic.classList.toggle("is-on", on); form.classList.toggle("is-listening", on); mic.setAttribute("aria-pressed", String(on)); mic.title = on ? "Dừng nghe" : "Nói ý tưởng"; },
     onError(code) {
       toast(code === "denied" ? "Trình duyệt chưa cho app dùng micro. Bật quyền micro, hoặc dùng nút micro trên bàn phím."
         : code === "nomic" ? "Không tìm thấy micro trên máy này."
@@ -227,11 +243,23 @@ store.subscribe((ev) => {
   if (ev.type !== "key" && ev.type !== "insight") tank.sync(tankList(), ev);
   if (ev.type === "dragon") {
     const p = tank.where(ev.id), i = store.get(ev.id);
-    const f = h("div", { class: "flash" });
-    if (p) { f.style.setProperty("--fx", `${Math.round((p.x / innerWidth) * 100)}%`); f.style.setProperty("--fy", `${Math.round((p.y / innerHeight) * 100)}%`); }
-    document.body.append(f); setTimeout(() => f.remove(), 1200);
-    if (i) toast(`"${i.title}" đã vượt Vũ Môn, hoá rồng.`, { ms: 4200 });
+    if (tank.renderer().indexOf("2d") === 0) { // máy không có WebGL: loé sáng bằng một lớp phủ
+      const f = h("div", { class: "flash" });
+      if (p) { f.style.setProperty("--fx", `${Math.round((p.x / innerWidth) * 100)}%`); f.style.setProperty("--fy", `${Math.round((p.y / innerHeight) * 100)}%`); }
+      document.body.append(f); setTimeout(() => f.remove(), 1200);
+    }
+    if (i) {
+      // Lễ vượt Vũ Môn: dòng chữ vàng hiện giữa màn hình trong lúc con cá hoá rồng trong bể.
+      // Trên điện thoại, trang ý tưởng lùi xuống để nhường cả màn hình cho con rồng.
+      if (innerWidth < 900) closeIdea();
+      const rite = h("div", { class: "rite", role: "status" }, h("div", { class: "rite__k" }, "Vượt Vũ Môn"), h("div", { class: "rite__t" }, "Hoá rồng"), h("div", { class: "rite__s" }, i.title));
+      document.body.append(rite); document.body.classList.add("is-rite");
+      setTimeout(() => { rite.remove(); document.body.classList.remove("is-rite"); }, 3500);
+    }
+    buzz([18, 60, 18, 60, 40]);
   }
+  if (ev.type === "hatch") buzz([12, 40, 12]);
+  if (ev.type === "steps" && ev.id) buzz(8);
   if (ev.type === "hatch" && ev.linked && ev.linked.length && !ideaSheet) {
     const i = store.get(ev.id), o = store.get(ev.linked[0]);
     if (i && o) toast(ev.linked.length > 1 ? `"${i.title}" vừa nhập đàn với ${ev.linked.length} ý tưởng khác.` : `"${i.title}" vừa nhập đàn với "${o.title}".`, { action: "Xem", onAction: () => openIdea(i.id) });

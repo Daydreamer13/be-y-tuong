@@ -22,7 +22,7 @@ export function openIdeaSheet(id, app) {
   let stepsSig = "", replanning = false, stepsStale = false;
 
   /* ---------- đầu trang ---------- */
-  const portrait = h("canvas", { class: "portrait", width: 76, height: 56, "aria-hidden": "true" });
+  const portrait = h("canvas", { class: "portrait", width: 84, height: 62, "aria-hidden": "true" });
   const title = h("textarea", { class: "idea__title", rows: 1, maxlength: M.LIMITS.title, "aria-label": "Tên ý tưởng", spellcheck: "false" });
   const fitTitle = autoGrow(title);
   title.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); title.blur(); } });
@@ -93,10 +93,21 @@ export function openIdeaSheet(id, app) {
     else if (sleep === 1) note = h("p", { class: "growth__note growth__note--warn" }, `Hơi lờ đờ: ${days} ngày chưa đụng tới.`);
     else if (st.id === "egg") note = h("p", { class: "growth__note" }, "Có lộ trình là trứng nở thành cá bột.");
     else if (st.id === "fry") note = h("p", { class: "growth__note" }, "Làm xong bước đầu tiên là thành cá con.");
+    // Chặng đường: năm giai đoạn vẽ bằng chính loài cá của ý tưởng này, đang ở đâu thì ô đó sáng lên.
+    const ids = M.STAGES.map((s) => s.id), cur = ids.indexOf(st.id);
+    const part = st.id === "young" ? p.ratio / 0.5 : st.id === "adult" ? (p.ratio - 0.5) / 0.5 : 0;
+    const journey = h("div", { class: "journey", role: "img", "aria-label": `Chặng đường: đang là ${st.name.toLowerCase()}` });
+    ids.forEach((sid, k) => {
+      if (k) journey.append(h("div", { class: "journey__line" }, h("i", { style: `width:${k <= cur ? 100 : k === cur + 1 ? Math.round(Math.max(0, Math.min(1, part)) * 100) : 0}%` })));
+      const c = h("canvas", { width: 44, height: 33 });
+      journey.append(h("div", { class: "journey__node" + (k <= cur ? " is-done" : "") + (k === cur ? " is-now" : "") + (k === cur && (sid === "dragon" || M.isReady(idea)) ? " is-gold" : ""), title: M.stageInfo(sid).name }, c));
+      requestAnimationFrame(() => drawPortrait(c, { cat: idea.cat, seed: idea.seed, stage: sid, sleep: 0, ready: false }));
+    });
     fill(growth,
       h("div", { class: "growth__row" },
         h("div", { class: "growth__stage" }, st.name, h("small", null, M.isReady(idea) ? "Sẵn sàng hoá rồng" : st.desc)),
         p.total ? h("div", { class: "growth__num" }, `${p.done}/${p.total} bước`) : null),
+      journey,
       p.total ? h("div", { class: "bar", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": p.total, "aria-valuenow": p.done }, h("div", { class: "bar__fill", style: `width:${Math.round(p.ratio * 100)}%` })) : null,
       note);
     fill(dragonSlot, M.isReady(idea)
@@ -171,7 +182,7 @@ export function openIdeaSheet(id, app) {
     const cards = idea.links.map((l) => {
       const o = store.get(l.to);
       if (!o || o.status !== "active") return null;
-      const c = h("canvas", { class: "portrait portrait--sm", width: 52, height: 40, "aria-hidden": "true" });
+      const c = h("canvas", { class: "portrait portrait--sm", width: 56, height: 42, "aria-hidden": "true" });
       requestAnimationFrame(() => drawPortrait(c, lookOf(o)));
       return h("div", { class: "linkcard" },
         h("button", { class: "linkcard__main", type: "button", onclick: () => app.openIdea(o.id) }, c,

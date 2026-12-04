@@ -17,7 +17,7 @@ const FILTERS = [
 /** Một dòng ý tưởng (dùng ở Kho và ở Lộ trình). */
 export function ideaRow(i, app, now = Date.now()) {
   const p = M.progress(i), st = M.stageInfo(M.stageOf(i)), sleep = M.sleepLevel(i, now);
-  const c = h("canvas", { class: "portrait portrait--sm", width: 52, height: 40, "aria-hidden": "true" });
+  const c = h("canvas", { class: "portrait portrait--sm", width: 56, height: 42, "aria-hidden": "true" });
   requestAnimationFrame(() => drawPortrait(c, lookOf(i, now)));
   const pills = [];
   if (i.ai === "pending") pills.push(h("span", { class: "pill" }, "đang ấp"));
@@ -25,7 +25,7 @@ export function ideaRow(i, app, now = Date.now()) {
   if (M.isReady(i)) pills.push(h("span", { class: "pill pill--gold" }, "sẵn sàng hoá rồng"));
   if (sleep === 2) pills.push(h("span", { class: "pill pill--sleep" }, `ngủ ${M.restDays(i, now)} ngày`));
   if (i.links.length) pills.push(h("span", { class: "pill", title: "Số ý tưởng liên quan" }, h("span", { html: icon("link"), style: "display:grid;width:12px;height:12px" }), String(i.links.length)));
-  return h("button", { class: "row", type: "button", onclick: () => app.openIdea(i.id) },
+  return h("button", { class: "row", type: "button", style: `--c:${species(i.cat).main}`, onclick: () => app.openIdea(i.id) },
     c,
     h("span", { class: "row__body" },
       h("span", { class: "row__title" }, i.title),

@@ -7,7 +7,7 @@ import { drawPortrait, species } from "../art.js";
 import { MODELS, testKey, aiErrorText, AiError } from "../ai.js";
 import * as hatch from "../hatch.js";
 
-export const APP_VERSION = "1.0.1";
+export const APP_VERSION = "2.0.0";
 /** Bao lâu chưa sao lưu thì nhắc (khi kho đã có kha khá ý tưởng). */
 const BACKUP_DAYS = 30;
 
