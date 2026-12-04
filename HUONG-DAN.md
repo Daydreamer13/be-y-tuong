@@ -137,6 +137,9 @@ rồng, trang ý tưởng, Kho, Lộ trình, Cài đặt; `npm test` vẫn đạ
 WebGL khác (bản phần mềm của Edge) và khi tắt hẳn WebGL. Mã mới đã qua một lượt rà soát độc lập; các lỗi tìm ra
 đều đã sửa, nặng nhất là một phép tính trong shader có thể làm đáy bể đen trên chip đồ hoạ điện thoại.
 
+Bản 2.0 trên địa chỉ thật (04/12/2026, Edge không giao diện, cỡ màn hình điện thoại): lưu sẵn đủ 31 file, bể vẽ bằng
+WebGL, bể mẫu và trang ý tưởng mở đúng, tắt mạng rồi mở lại vẫn vào được app và ý tưởng còn nguyên.
+
 **Chưa kiểm được:**
 
 - **Độ mượt của bể WebGL trên điện thoại thật.** Trên máy tính, mỗi khung hình tốn khoảng 4 mili-giây phần tính
