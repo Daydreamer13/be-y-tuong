@@ -1,7 +1,7 @@
 /* Service Worker — Bể Ý Tưởng
    Vỏ app được lưu sẵn để mở tức thì và chạy cả khi mất mạng.
    Mỗi lần phát hành: tăng VERSION (và APP_VERSION trong js/views/settings.js) → máy tự tải bản mới ở lần mở kế tiếp. */
-const VERSION = "2.0.0";
+const VERSION = "3.0.0";
 const CACHE = `byt-${VERSION}`;
 
 // Trang chính lưu dưới địa chỉ "./" (không lưu "index.html": có nơi đặt app — như Cloudflare — trả lời /index.html bằng một lệnh
@@ -21,14 +21,14 @@ const SHELL = [
   "js/model.js",
   "js/store.js",
   "js/ui.js",
-  "js/art.js",
-  "js/tank.js",
-  "js/water.js",
+  "js/layout.js",
+  "js/map.js",
   "js/ai.js",
   "js/hatch.js",
   "js/voice.js",
   "js/samples.js",
   "js/views/idea.js",
+  "js/views/link.js",
   "js/views/list.js",
   "js/views/road.js",
   "js/views/settings.js",

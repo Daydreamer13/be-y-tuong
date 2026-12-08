@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Soi toàn cảnh bản đồ ý tưởng (công cụ của người làm, không thuộc app)</title>
+<style>
+  html, body { margin: 0; background: #d9d2c3; }
+  #row { display: flex; gap: 6px; padding: 6px; align-items: flex-start; }
+  iframe { width: 390px; border: 0; background: #f3eee3; flex: none; }
+</style>
+</head>
+<body>
+<!-- Cắt bản đồ dài thành mấy cột đặt cạnh nhau để nhìn một lượt. Ví dụ: ban-do-soi.html?data=thu20&cot=3 -->
+<div id="row"></div>
+<script>
+  const q = new URLSearchParams(location.search), cols = Math.max(1, +q.get("cot") || 3), data = q.get("data") || "mau";
+  const src = `ban-do.html?data=${encodeURIComponent(data)}&still&tron`, row = document.getElementById("row");
+  const first = document.createElement("iframe"); first.src = src; row.append(first);
+  first.addEventListener("load", () => {
+    const wait = setInterval(() => {
+      const d = first.contentDocument, map = d && d.getElementById("map");
+      if (!map || !map.getAttribute("viewBox")) return;
+      clearInterval(wait);
+      const total = d.documentElement.scrollHeight, per = Math.ceil(total / cols);
+      first.style.height = per + "px";
+      for (let i = 1; i < cols; i++) {
+        const f = document.createElement("iframe"); f.src = src; f.style.height = per + "px"; row.append(f);
+        f.addEventListener("load", () => { const t = setInterval(() => { const m = f.contentDocument.getElementById("map"); if (m && m.getAttribute("viewBox")) { clearInterval(t); f.contentWindow.scrollTo(0, i * per); } }, 60); });
+      }
+      document.title = `soi ${data}: cao ${total}px`;
+    }, 60);
+  });
+</script>
+</body>
+</html>

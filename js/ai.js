@@ -45,7 +45,7 @@ function loadSdk() {
 
 const ORGANIZE_PROMPT = `Bạn là người giữ kho ý tưởng cho một người hay nảy ra ý tưởng và không muốn ý nào bị bỏ quên. Mỗi lần họ nói ra một ý tưởng — thường là vài câu nói vội, có thể thiếu chủ ngữ, lẫn tiếng Anh, hoặc là lời đọc bằng giọng nói nên sai chính tả — bạn ghi lại cho có hệ thống: đặt tên, tóm tắt, xếp lĩnh vực, gắn nhãn, tìm mối liên quan với các ý tưởng đã có trong kho và vạch một lộ trình ngắn để biến nó thành hiện thực.
 
-Người dùng đọc kết quả trên điện thoại, trong một app nơi mỗi ý tưởng là một con cá lớn dần theo số bước đã làm xong. Vì vậy lộ trình là phần quan trọng nhất: nó phải khiến họ muốn làm bước đầu tiên ngay hôm nay.
+Người dùng đọc kết quả trên điện thoại, trong một app vẽ mỗi ý tưởng thành một tuyến tàu, mỗi bước là một ga, làm xong bước nào thì tàu chạy tới ga đó. Vì vậy lộ trình là phần quan trọng nhất: nó phải khiến họ muốn làm bước đầu tiên ngay hôm nay.
 
 Cách ghi từng phần:
 - title: tên gọi cụ thể, tối đa 8 từ, giữ từ khoá chính của người dùng, không có dấu chấm cuối. Một tháng sau đọc lại tên này họ vẫn phải nhớ ra đây là ý gì.
@@ -307,7 +307,7 @@ export async function replan({ apiKey, model, brief, signal }) {
   return data;
 }
 
-/** Nhìn cả bể: xu hướng chung, nên dồn sức vào đâu, ghép được những ý tưởng nào. */
+/** Nhìn cả bản đồ: xu hướng chung, nên dồn sức vào đâu, ghép được những ý tưởng nào. */
 export async function insight({ apiKey, model, lines, signal }) {
   if (typeof globalThis.__bytMockAi === "function") return globalThis.__bytMockAi("insight", { lines, model, signal, AiError });
   const text = ["Kho ý tưởng (id | lĩnh vực | tên — tóm tắt | tiến độ | nhãn):", ...lines].join("\n");
@@ -336,7 +336,7 @@ export function aiErrorText(code) {
     aborted: "Đã dừng.",
     timeout: "Mạng đang chậm quá nên chưa nhận được kết quả.",
     network: "Không kết nối được tới Claude. Kiểm tra Wi-Fi hoặc 4G.",
-    offline: "Máy đang không có mạng. Có mạng lại app sẽ tự ấp tiếp.",
+    offline: "Máy đang không có mạng. Có mạng lại app sẽ tự vạch tuyến tiếp.",
     bad_key: "Khoá Claude không đúng hoặc đã bị thu hồi. Kiểm tra lại khoá trong Cài đặt.",
     forbidden: "Tài khoản Claude này chưa được phép dùng tính năng đó.",
     model: "Tài khoản chưa dùng được mức đang chọn. Vào Cài đặt đổi sang mức khác.",

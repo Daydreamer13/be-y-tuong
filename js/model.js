@@ -1,9 +1,9 @@
 // model.js — logic thuần của Bể Ý Tưởng: không đụng tới trang, bộ nhớ máy hay mạng (nên chạy được trong Node để kiểm thử).
 //
-// Một ý tưởng là một con cá. Nó lớn theo lộ trình:
-//   trứng (mới ghi) → cá bột (đã có lộ trình) → cá con (đã làm bước đầu) → cá lớn (qua nửa đường) → rồng (đã thành hình).
+// Trên màn hình, một ý tưởng là một tuyến tàu, mỗi bước là một ga. Trong mã, các giai đoạn vẫn mang tên cũ từ thời app còn là bể cá:
+//   egg (mới ghi, chưa có ga) → fry (đã có các ga, chưa khởi hành) → young (đã qua ga đầu) → adult (quá nửa tuyến) → dragon (đã thông tuyến).
 
-/** Lĩnh vực = loài cá. `hint` là lời tả ngắn gửi cho Claude để chọn cho đúng. */
+/** Lĩnh vực = khu trên bản đồ. `hint` là lời tả ngắn gửi cho Claude để chọn cho đúng. */
 export const CATS = [
   { id: "kinhdoanh", name: "Kinh doanh", hint: "sản phẩm, dịch vụ, khách hàng, bán hàng, mô hình kiếm tiền" },
   { id: "congviec", name: "Công việc", hint: "việc đang làm, dự án của công ty, quy trình, đội nhóm" },
@@ -19,16 +19,16 @@ const CAT_IDS = new Set(CATS.map((c) => c.id));
 export const catName = (id) => (CATS.find((c) => c.id === id) || CATS[CATS.length - 1]).name;
 
 export const STAGES = [
-  { id: "egg", name: "Trứng", desc: "Mới ghi lại" },
-  { id: "fry", name: "Cá bột", desc: "Đã có lộ trình" },
-  { id: "young", name: "Cá con", desc: "Đang làm" },
-  { id: "adult", name: "Cá lớn", desc: "Đã qua nửa đường" },
-  { id: "dragon", name: "Rồng", desc: "Đã thành hình" },
+  { id: "egg", name: "Chưa vạch tuyến", desc: "Mới ghi lại" },
+  { id: "fry", name: "Chưa khởi hành", desc: "Đã có các ga" },
+  { id: "young", name: "Đang chạy", desc: "Đã qua ga đầu" },
+  { id: "adult", name: "Quá nửa tuyến", desc: "Đã qua nửa số ga" },
+  { id: "dragon", name: "Đã thông tuyến", desc: "Mọi ga đều đã qua" },
 ];
 export const stageInfo = (id) => STAGES.find((s) => s.id === id) || STAGES[0];
 
 export const DAY = 86_400_000;
-/** Bao nhiêu ngày không đụng tới thì cá lờ đờ, rồi ngủ dưới đáy. */
+/** Bao nhiêu ngày không đụng tới thì tàu chậm lại, rồi nằm ga (tuyến ngả xám). */
 export const DROWSY_DAYS = 7;
 export const SLEEP_DAYS = 14;
 

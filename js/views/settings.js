@@ -1,13 +1,12 @@
-// views/settings.js — Cài đặt: nối với Claude, hiển thị, sao lưu, các ý tưởng đã thả về biển.
+// views/settings.js — Cài đặt: nối với Claude, hiển thị, sao lưu, các tuyến tạm đóng.
 
 import * as store from "../store.js";
 import * as M from "../model.js";
-import { h, icon, fill, openSheet, toast, confirmBox } from "../ui.js";
-import { drawPortrait, species } from "../art.js";
+import { h, icon, fill, lineBadge, openSheet, toast, confirmBox } from "../ui.js";
 import { MODELS, testKey, aiErrorText, AiError } from "../ai.js";
 import * as hatch from "../hatch.js";
 
-export const APP_VERSION = "2.0.0";
+export const APP_VERSION = "3.0.0";
 /** Bao lâu chưa sao lưu thì nhắc (khi kho đã có kha khá ý tưởng). */
 const BACKUP_DAYS = 30;
 
@@ -33,7 +32,7 @@ export function openSettings(app) {
     const key = keyInput.value.trim();
     if (!key) {
       store.setApiKey("");
-      status.className = "status"; status.textContent = "Đã gỡ khoá. Ý tưởng vẫn được lưu, chỉ là trứng sẽ không tự nở.";
+      status.className = "status"; status.textContent = "Đã gỡ khoá. Ý tưởng vẫn được lưu, chỉ là app sẽ không tự vạch tuyến.";
       return;
     }
     saveBtn.disabled = true; status.className = "status"; status.textContent = "Đang kiểm tra…";
@@ -42,7 +41,7 @@ export function openSettings(app) {
       store.setApiKey(key);
       const n = hatch.hatchAll();
       status.className = "status status--ok";
-      status.textContent = n ? `Khoá dùng được. Đang ấp ${n} quả trứng đang chờ.` : "Khoá dùng được.";
+      status.textContent = n ? `Khoá dùng được. Đang vạch tuyến cho ${n} ý tưởng đang chờ.` : "Khoá dùng được.";
     } catch (e) {
       const code = e instanceof AiError ? e.code : "unknown";
       status.className = "status status--bad"; status.textContent = aiErrorText(code);
@@ -59,14 +58,8 @@ export function openSettings(app) {
   }
 
   /* ---------- Hiển thị ---------- */
-  const calm = h("button", { class: "switch", type: "button", role: "switch", "aria-label": "Bể tĩnh lặng", onclick: () => store.setSetting("calm", !store.settings().calm) });
-  const labelsOpt = h("div", { class: "btnrow", role: "radiogroup", "aria-label": "Tên ý tưởng trong bể" });
-  function renderDisplay() {
-    calm.setAttribute("aria-checked", String(!!store.settings().calm));
-    const cur = store.settings().labels;
-    labelsOpt.replaceChildren(...[["auto", "Tự động"], ["on", "Luôn hiện"], ["off", "Ẩn"]].map(([v, name]) =>
-      h("button", { class: "chip" + (v === cur ? " chip--on" : ""), type: "button", role: "radio", "aria-checked": String(v === cur), onclick: () => store.setSetting("labels", v) }, name)));
-  }
+  const calm = h("button", { class: "switch", type: "button", role: "switch", "aria-label": "Bản đồ đứng yên", onclick: () => store.setSetting("calm", !store.settings().calm) });
+  function renderDisplay() { calm.setAttribute("aria-checked", String(!!store.settings().calm)); }
 
   /* ---------- Sao lưu ---------- */
   const backupInfo = h("p", { class: "small" });
@@ -79,7 +72,7 @@ export function openSettings(app) {
     try { text = await f.text(); } catch { toast("Không đọc được file này."); return; }
     const res = store.importText(text, "merge");
     if (!res) { toast("File này không phải bản sao lưu của Bể Ý Tưởng."); return; }
-    toast(res.added ? `Đã thả thêm ${res.added} ý tưởng từ bản sao lưu${res.skipped ? ` (${res.skipped} cái đã có sẵn)` : ""}.` : "Mọi ý tưởng trong file đều đã có sẵn trong bể.");
+    toast(res.added ? `Đã thêm ${res.added} ý tưởng từ bản sao lưu${res.skipped ? ` (${res.skipped} cái đã có sẵn)` : ""}.` : "Mọi ý tưởng trong file đều đã có sẵn trên bản đồ.");
   });
   function doExport() {
     const text = store.exportText();
@@ -94,44 +87,38 @@ export function openSettings(app) {
   function renderBackup() {
     const last = store.meta().lastBackup;
     backupInfo.textContent = last ? `Sao lưu lần cuối: ${M.agoText(last)}.` : "Chưa sao lưu lần nào.";
-    backupInfo.style.color = backupOverdue() ? "#ffcf8a" : "";
+    backupInfo.style.color = backupOverdue() ? "#9a5410" : "";
   }
 
-  /* ---------- Biển (đã cất đi) ---------- */
+  /* ---------- Tuyến tạm đóng (đã cất đi) ---------- */
   const sea = h("div");
   function renderSea() {
     const list = store.released().sort((a, b) => b.touched - a.touched);
     sea.replaceChildren(...(list.length ? list.map((i) => h("div", { class: "linkcard" },
-      h("div", { class: "linkcard__main" }, h("span", { class: "dot", style: `background:${species(i.cat).main}` }),
+      h("div", { class: "linkcard__main" }, lineBadge(app.line(i.id), "md"),
         h("div", { class: "linkcard__body" }, h("div", { class: "linkcard__title" }, i.title), h("div", { class: "linkcard__why" }, `${M.stageInfo(M.stageOf(i)).name} · ghi ${M.agoText(i.created)}`))),
-      h("button", { class: "btn btn--soft btn--sm", type: "button", onclick: () => { store.restore(i.id); toast("Đã đón về bể."); } }, "Đón về"),
+      h("button", { class: "btn btn--soft btn--sm", type: "button", onclick: () => { store.restore(i.id); toast("Đã mở lại tuyến."); } }, "Mở lại"),
       h("button", { class: "linkcard__x", type: "button", "aria-label": `Xoá hẳn ${i.title}`, html: icon("trash"), onclick: async () => {
         if (await confirmBox({ title: "Xoá hẳn ý tưởng này?", text: `"${i.title}" sẽ mất luôn, không lấy lại được.`, ok: "Xoá hẳn", danger: true })) store.remove(i.id);
-      } }))) : [h("p", { class: "muted small", style: "margin:0" }, "Chưa thả ý tưởng nào về biển.")]));
+      } }))) : [h("p", { class: "muted small", style: "margin:0" }, "Chưa tạm đóng tuyến nào.")]));
   }
 
-  /* ---------- Cá mẫu, xoá hết ---------- */
+  /* ---------- Tuyến mẫu, xoá hết ---------- */
   const extra = h("div", { class: "btnrow" });
   function renderExtra() {
     const samples = store.all().some((i) => i.sample);
     fill(extra,
-      samples ? h("button", { class: "btn btn--soft btn--sm", type: "button", onclick: () => { const n = store.removeSamples(); toast(`Đã dọn ${n} con cá mẫu.`); } }, "Dọn cá mẫu") : null,
+      samples ? h("button", { class: "btn btn--soft btn--sm", type: "button", onclick: () => { const n = store.removeSamples(); toast(`Đã dọn ${n} tuyến mẫu.`); } }, "Dọn tuyến mẫu") : null,
       h("button", { class: "btn btn--danger btn--sm", type: "button", onclick: async () => {
-        if (!(await confirmBox({ title: "Xoá toàn bộ ý tưởng?", text: "Mọi ý tưởng trong bể và ngoài biển sẽ mất, không lấy lại được. Nên tải file sao lưu trước.", ok: "Xoá toàn bộ", danger: true }))) return;
-        store.wipe(); toast("Bể đã trống.");
+        if (!(await confirmBox({ title: "Xoá toàn bộ ý tưởng?", text: "Mọi ý tưởng, kể cả các tuyến tạm đóng, sẽ mất, không lấy lại được. Nên tải file sao lưu trước.", ok: "Xoá toàn bộ", danger: true }))) return;
+        store.wipe(); toast("Bản đồ đã trống.");
       } }, "Xoá toàn bộ"));
   }
-
-  const legend = h("div", { class: "legend" }, ...M.CATS.map((c) => {
-    const cv = h("canvas", { width: 46, height: 32 });
-    requestAnimationFrame(() => drawPortrait(cv, { cat: c.id, seed: 5, stage: "adult", sleep: 0, ready: false }));
-    return h("div", { class: "legend__item" }, cv, h("span", null, c.name));
-  }));
 
   body.append(
     h("section", { class: "set" },
       h("h3", { class: "set__title" }, "Nối với Claude"),
-      h("p", null, "Có khoá Claude thì mỗi ý tưởng thả vào sẽ được đặt tên, tóm tắt, nối với các ý tưởng liên quan và vạch sẵn lộ trình. Chưa có khoá, app vẫn lưu ý tưởng và cho tự viết lộ trình."),
+      h("p", null, "Có khoá Claude thì mỗi ý tưởng ghi vào sẽ được đặt tên, tóm tắt, nối với các ý tưởng liên quan và vạch sẵn các ga. Chưa có khoá, app vẫn lưu ý tưởng và cho tự viết các ga."),
       h("div", { class: "keyrow" }, keyInput, showBtn),
       h("div", { class: "btnrow", style: "margin-top:8px" }, saveBtn),
       status,
@@ -139,10 +126,7 @@ export function openSettings(app) {
       h("h3", { class: "set__title", style: "margin-top:16px;font-size:15px" }, "Mức suy nghĩ"), models),
     h("section", { class: "set" },
       h("h3", { class: "set__title" }, "Hiển thị"),
-      h("div", { class: "switchrow" }, h("div", null, h("div", { style: "font-weight:700" }, "Bể tĩnh lặng"), h("div", { class: "small muted" }, "Cá bơi chậm lại, đỡ rối mắt")), calm),
-      h("div", { style: "margin-top:10px;font-weight:700" }, "Tên ý tưởng trong bể"),
-      h("div", { class: "small muted", style: "margin-bottom:8px" }, "Tự động: hiện tên khi bể còn thưa cá, ẩn khi đông."), labelsOpt),
-    h("section", { class: "set" }, h("h3", { class: "set__title" }, "Mỗi lĩnh vực một loài cá"), legend),
+      h("div", { class: "switchrow" }, h("div", null, h("div", { style: "font-weight:700" }, "Bản đồ đứng yên"), h("div", { class: "small muted" }, "Tàu không chạy lướt, bản đồ không tự cuộn mượt")), calm)),
     h("section", { class: "set" },
       h("h3", { class: "set__title" }, "Sao lưu"),
       h("p", null, "Ý tưởng chỉ nằm trên máy này. Thỉnh thoảng tải một file sao lưu về để phòng khi đổi máy hoặc trình duyệt dọn dữ liệu."),
@@ -150,7 +134,7 @@ export function openSettings(app) {
       h("div", { class: "btnrow" },
         h("button", { class: "btn btn--sm", type: "button", html: icon("down") + "<span>Tải file sao lưu</span>", onclick: doExport }),
         h("button", { class: "btn btn--soft btn--sm", type: "button", html: icon("up") + "<span>Nhập từ file</span>", onclick: () => fileInput.click() }), fileInput)),
-    h("section", { class: "set" }, h("h3", { class: "set__title" }, "Biển"), h("p", null, "Những ý tưởng đã cất đi. Đón về bất cứ lúc nào."), sea),
+    h("section", { class: "set" }, h("h3", { class: "set__title" }, "Tuyến tạm đóng"), h("p", null, "Những ý tưởng đã cất đi. Mở lại bất cứ lúc nào."), sea),
     h("section", { class: "set" }, h("h3", { class: "set__title" }, "Dọn dẹp"), extra),
     h("p", { class: "about" }, `Bể Ý Tưởng ${APP_VERSION} · làm bởi Dreamer`));
 

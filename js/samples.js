@@ -1,5 +1,5 @@
-// samples.js — đàn cá mẫu để xem thử bể trông ra sao khi đã có ý tưởng ở đủ các giai đoạn.
-// Cá mẫu được đánh dấu riêng (sample: true): không gửi cho Claude, không vào file sao lưu, và dọn đi bằng một nút.
+// samples.js — các tuyến mẫu để xem thử bản đồ trông ra sao khi đã có ý tưởng ở đủ các giai đoạn.
+// Tuyến mẫu được đánh dấu riêng (sample: true): không gửi cho Claude, không vào file sao lưu, và dọn đi bằng một nút.
 
 const DAY = 86_400_000;
 

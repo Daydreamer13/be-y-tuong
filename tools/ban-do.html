@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bản đồ ý tưởng — tự xếp từ kho của app (bản thử, chưa thuộc app)</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="ban-do.css">
+</head>
+<body>
+<div class="phone">
+  <div class="scroll" id="scroll">
+    <div class="head" id="head"></div>
+    <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="foot" id="foot"></div>
+    <div id="spacer"></div>
+  </div>
+  <button class="cap" id="cap" type="button"><span>Vừa nghĩ ra gì? Mở tuyến mới…</span><i aria-hidden="true">↑</i></button>
+  <div class="sheet" id="sheet" role="dialog" aria-label="Chi tiết"></div>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<svg id="meas" width="0" height="0" aria-hidden="true"></svg>
+<script type="module" src="ban-do.js"></script>
+</body>
+</html>

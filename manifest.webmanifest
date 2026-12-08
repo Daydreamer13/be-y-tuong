@@ -1,15 +1,15 @@
 {
   "name": "Bể Ý Tưởng",
   "short_name": "Bể Ý Tưởng",
-  "description": "Kho ý tưởng biết bơi: mỗi ý tưởng là một con cá, lớn dần theo lộ trình và hoá rồng khi làm xong.",
+  "description": "Kho ý tưởng vẽ thành bản đồ tuyến tàu: mỗi ý tưởng là một tuyến, mỗi bước là một ga, ý tưởng liên quan thì nối ray với nhau.",
   "lang": "vi",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b2a4a",
-  "theme_color": "#0b2a4a",
+  "background_color": "#f3eee3",
+  "theme_color": "#f3eee3",
   "categories": ["productivity"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
@@ -17,7 +17,7 @@
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Thả ý tưởng mới", "short_name": "Ý tưởng mới", "url": "./?new=1", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Ghi ý tưởng mới", "short_name": "Ý tưởng mới", "url": "./?new=1", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ],
   "share_target": {
     "action": "./",

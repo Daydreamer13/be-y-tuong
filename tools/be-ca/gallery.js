@@ -1,6 +1,6 @@
 // Bảng hình vẽ: mọi loài cá ở mọi giai đoạn, vẽ to để soi nét khi chỉnh js/art.js. Không thuộc app (không được lưu sẵn).
 // Mở: http://localhost:8797/tools/gallery.html   (thêm ?still để đứng hình)
-import { drawFish, drawEgg, drawDragon, SPECIES } from "../js/art.js";
+import { drawFish, drawEgg, drawDragon, SPECIES } from "./art.js";
 
 const canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
 const cats = Object.keys(SPECIES);

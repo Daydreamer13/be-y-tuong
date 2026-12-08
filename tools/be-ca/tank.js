@@ -12,7 +12,7 @@
 
 import { drawFish, drawEgg, drawDragon, drawKelp, drawAnemone, drawJelly, drawBubble, drawTinyFish, drawManta, paintScenery, species, mix, alpha } from "./art.js";
 import { createWater } from "./water.js";
-import { rng } from "./model.js";
+import { rng } from "../../js/model.js";
 
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -29,7 +29,7 @@ const SKY = [
   { h: 19.3, top: "#1f5f98", mid: "#0d2b66", deep: "#070a31", glow: "#5ef2d6", ray: 0.12, night: 1 },
   { h: 24, top: "#1b5a94", mid: "#0c2966", deep: "#070a31", glow: "#5ef2d6", ray: 0.12, night: 1 },
 ];
-function skyAt(date = new Date()) {
+export function skyAt(date = new Date()) {
   const h = date.getHours() + date.getMinutes() / 60;
   let i = 0;
   while (i < SKY.length - 2 && h >= SKY[i + 1].h) i++;

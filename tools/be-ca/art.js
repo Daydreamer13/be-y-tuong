@@ -2,7 +2,7 @@
 // rong, san hô, đá, hải quỳ, sứa, bong bóng. Cùng một ý tưởng thì hoa văn lúc nào cũng giống nhau (theo hạt giống).
 // Các hình ở đây được vẽ vào một lớp trong suốt; js/water.js ghép lớp đó vào nước, rọi sáng và thêm quầng sáng.
 
-import { rng } from "./model.js";
+import { rng } from "../../js/model.js";
 
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

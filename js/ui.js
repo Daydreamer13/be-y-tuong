@@ -22,7 +22,7 @@ export function h(tag, attrs, ...kids) {
 }
 
 const ICONS = {
-  fish: '<path d="M3 12c3.5-5 9.5-6 14-1.5L21 7v10l-4-3.5C12.5 18 6.5 17 3 12z"/><circle cx="8" cy="11" r=".6" fill="currentColor"/>',
+  map: '<path d="M3 7.500H6Q7.500 7.500 8.500 8.500L15.500 15.500Q16.500 16.500 18 16.500H21"/><path d="M3 16.500H6Q7.500 16.500 8.500 15.500L15.500 8.500Q16.500 7.500 18 7.500H21"/><circle cx="12" cy="12" r="2.600" fill="currentColor" stroke="none"/>',
   list: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/>',
   route: '<circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.5"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.400 1a7.6 7.6 0 0 0-2.600-1.500L14 2.500h-4l-.400 2.500A7.6 7.6 0 0 0 7 6.500l-2.400-1-2 3.500 2 1.500a7.8 7.8 0 0 0 0 3l-2 1.500 2 3.500 2.400-1a7.6 7.6 0 0 0 2.600 1.500l.400 2.500h4l.400-2.500a7.6 7.6 0 0 0 2.600-1.500l2.400 1 2-3.500z"/>',
@@ -35,13 +35,13 @@ const ICONS = {
   spark: '<path d="M12 3l1.8 5.2L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
   tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2" fill="currentColor"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/>',
-  wave: '<path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/>',
+  pause: '<circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   chevron: '<path d="M6 9l6 6 6-6"/>',
   label: '<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',
   down: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
   up: '<path d="M12 16V5M7 9.5l5-5 5 5M5 20h14"/>',
-  egg: '<path d="M12 3c3.5 0 6.5 5.5 6.5 10a6.5 6.5 0 0 1-13 0C5.5 8.5 8.5 3 12 3z"/>',
+  draft: '<path d="M4 12h1M9 12h1M14 12h1M19 12h1"/><circle cx="4.500" cy="12" r="2.600"/>',
   alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.5v.1"/>',
   loop: '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/>',
   moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
@@ -54,6 +54,17 @@ export function icon(name) {
   return ICON_CACHE[name];
 }
 export const ico = (name) => h("span", { html: icon(name), style: "display:inline-grid" }).firstChild;
+
+/**
+ * Biển số tuyến của một ý tưởng: đĩa tròn màu của tuyến, bên trong là số thứ tự.
+ * @param {{n:number, color:string, draft?:boolean}|null} line  lấy từ app.line(id)
+ * @param {string} [size] "md" | "lg"
+ */
+export function lineBadge(line, size = "") {
+  const el = h("span", { class: "bd" + (size ? ` bd--${size}` : "") + (line && line.draft ? " bd--draft" : ""), "aria-hidden": "true" }, line ? String(line.n) : "·");
+  if (line) el.style.setProperty("--bc", line.color);
+  return el;
+}
 
 /** Thay toàn bộ nội dung của một phần tử; bỏ qua các mục rỗng (null, false, chuỗi rỗng). */
 export function fill(el, ...kids) {
@@ -89,7 +100,7 @@ const openSheets = [];
 
 /**
  * Mở một tấm trượt từ dưới lên (trên màn hình rộng: tấm "clear" nằm bên phải, các tấm khác nằm giữa).
- * @param {object} o  title; body: phần tử nội dung; clear: không che bể (dùng cho trang ý tưởng); onClose
+ * @param {object} o  title; body: phần tử nội dung; clear: không che bản đồ (dùng cho trang ý tưởng và tờ mối nối); onClose
  * @returns {{el:HTMLElement, body:HTMLElement, close:()=>void, setTitle:(t:string)=>void}}
  */
 export function openSheet({ title = "", body, clear = false, onClose = null, head = null }) {
