@@ -143,18 +143,23 @@ chưa có đồng bộ. Trình duyệt có thể dọn dữ liệu khi máy đ�
 - ghi ý tưởng mới bằng ô ở đáy; vạch tuyến bằng một Claude giả (tuyến đang vạch, tuyến có ga, tự nối ray với ý
   tưởng liên quan);
 - thẻ Kho, thẻ Ga tới, Cài đặt, thẻ "Từ lần trước";
-- chế độ lưu sẵn: cài được, lưu đủ 31 file, trang mở lại lấy toàn bộ file từ bản lưu sẵn;
+- chế độ lưu sẵn: cài được, trang mở lại lấy toàn bộ file từ bản lưu sẵn;
 - bộ kiểm thử tự động (`npm test`, 39 bài), trong đó bộ xếp bản đồ được thử trên các kho ngẫu nhiên từ 1 tới 45 ý
   tưởng.
 
 Các phần không đổi từ bản trước (lưu ý tưởng, gọi Claude, sao lưu và nhập lại, vạch lại và hoàn tác) đã được kiểm
 ở bản 1 và 2, và vẫn nằm trong bộ kiểm thử tự động.
 
+Bản 3.0 trên địa chỉ thật (08/12/2026, Chrome không giao diện, hồ sơ trống, cỡ màn hình điện thoại): trang lên
+đúng bản 3.0.0, không có lỗi nào trong bảng điều khiển; lưu sẵn đủ 30 file của app; bản đồ mẫu chín tuyến vẽ đúng,
+mở được một tuyến; tắt mạng (cả trang lẫn phần lưu sẵn) rồi mở lại vẫn vào được app và các tuyến còn nguyên; hàng
+rào vẫn chặn mọi tên miền khác trừ api.anthropic.com.
+
 **Chưa kiểm được:**
 
-- **Bản 3.0 trên địa chỉ thật** và trên **điện thoại thật** (iPhone lẫn Android): cài lên màn hình chính, chạy
-  khi mất mạng, bàn phím che ô nhập, nút micro, chia sẻ từ app khác, độ mượt khi cuộn một bản đồ dài.
-- **Tắt mạng thật** với bản 3.0 (mới chỉ xác nhận trang lấy file từ bản lưu sẵn).
+- **Điện thoại thật** (iPhone lẫn Android): cài lên màn hình chính, chạy khi mất mạng, bàn phím che ô nhập, nút
+  micro, chia sẻ từ app khác, độ mượt khi cuộn một bản đồ dài.
+- Máy đã cài bản 2.0 tự chuyển sang bản 3.0 (mới thử trên hồ sơ trống, chưa thử trên máy đang có bản cũ).
 - Gọi Claude thật (máy này không có khoá): chất lượng tên, mối nối và các ga Claude đưa ra; thời gian chờ; chi
   phí thật.
 - Kho trên 45 ý tưởng: bộ xếp chưa được thử ở cỡ đó.
